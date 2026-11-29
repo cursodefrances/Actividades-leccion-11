@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leçon 11 : L'article partitif — Activités Interactives (A1–A2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            france: {
+              navy: '#1e3a5f',
+              blue: '#2563eb',
+              crimson: '#b91c1c',
+              cream: '#faf8f5',
+              sand: '#f1ede4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilos personalizados complementarios para transiciones y tarjetas interactivas */
+    body {
+      background-color: #faf8f5;
+      color: #1e293b;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .option-btn {
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.08);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Encabezado principal estilo Français Intensif A1-A2 -->
+  <header class="bg-gradient-to-r from-france-navy via-slate-800 to-france-navy text-white border-b-4 border-amber-400 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-2">
+            <span>Français Intensif</span>
+            <span>•</span>
+            <span>Niveau A1–A2</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+            Leçon 11 : L'article partitif
+          </h1>
+          <p class="text-slate-200 text-sm sm:text-base mt-1">
+            40 ejercicios interactivos (4 actividades × 10 preguntas con 3 opciones) conectados a tu hoja de cálculo en Google Drive.
+          </p>
+        </div>
+
+        <!-- Resumen rápido de calificación en vivo -->
+        <div class="bg-white/10 border border-white/15 rounded-2xl px-4 py-3 shrink-0">
+          <div class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Calificación estimada</div>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="header-grade-20" class="text-2xl font-bold text-white">0.00</span>
+            <span class="text-xs text-slate-300">/ 20 pts</span>
+            <span class="text-slate-400">•</span>
+            <span id="header-score-40" class="text-xs font-semibold text-amber-200">0 / 40 aciertos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notificación no intrusiva (reemplaza alert()) -->
+      <div id="toast-banner" class="hidden mt-3 px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-xs sm:text-sm font-medium fade-in"></div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Identificación única del estudiante (solo Nombre del estudiante) -->
+    <section aria-labelledby="student-id-title" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="flex-1">
+          <label id="student-id-title" for="student-name-input" class="block text-sm font-bold text-france-navy mb-1.5">
+            Nombre del estudiante <span class="text-rose-600">*</span>
+          </label>
+          <input
+            id="student-name-input"
+            type="text"
+            autocomplete="name"
+            placeholder="Escribe tu nombre y apellido..."
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-france-blue focus:border-france-blue text-sm text-slate-900 transition"
+          />
+          <p id="student-name-error" class="hidden text-xs text-rose-600 font-medium mt-1.5">
+            Por favor, escribe tu nombre antes de enviar las respuestas a Google Drive.
+          </p>
+        </div>
+
+        <div class="text-xs text-slate-500 sm:text-right shrink-0">
+          <div>Se registrarán tus <strong class="text-slate-700">40 respuestas</strong> en formato vertical</div>
+          <div>y tu nota sumativa en <strong class="text-slate-700">base a 20 puntos</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rappel grammatical al inicio -->
+    <section aria-labelledby="recap-title" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+      <div class="px-5 py-4 bg-france-sand/70 border-b border-slate-200/80 flex items-center justify-between gap-3">
+        <div>
+          <h2 id="recap-title" class="text-lg sm:text-xl font-bold text-france-navy">
+            Rappel grammatical : L'article partitif (Resumen rápido)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Consulta esta síntesis antes o durante las actividades.
+          </p>
+        </div>
+        <button
+          id="btn-toggle-recap"
+          type="button"
+          aria-expanded="true"
+          class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-france-navy border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0"
+        >
+          Ocultar resumen
+        </button>
+      </div>
+
+      <div id="recap-content" class="p-5 sm:p-6 space-y-5 text-sm leading-relaxed">
+        <p class="text-slate-700">
+          El artículo partitivo no existe en español: se utiliza en francés delante de un sustantivo cuando se expresa una
+          <strong>cantidad indeterminada</strong> o una parte de un todo (alimentos, bebidas, actividades deportivas o artísticas con
+          <em>faire</em>, nociones abstractas y clima).
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+            <div class="font-bold text-france-navy text-base">du</div>
+            <div class="text-xs text-slate-600 mb-1.5">Masculino singular + consonante</div>
+            <div class="text-xs text-slate-800"><em>du pain, du judo, du foot</em></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+            <div class="font-bold text-france-navy text-base">de la</div>
+            <div class="text-xs text-slate-600 mb-1.5">Femenino singular + consonante</div>
+            <div class="text-xs text-slate-800"><em>de la salade, de la boxe, de la natation</em></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+            <div class="font-bold text-france-navy text-base">de l'</div>
+            <div class="text-xs text-slate-600 mb-1.5">Singular + vocal o <em>h</em> muda</div>
+            <div class="text-xs text-slate-800"><em>de l'eau, de l'huile, de l'athlétisme</em></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+            <div class="font-bold text-france-navy text-base">des</div>
+            <div class="text-xs text-slate-600 mb-1.5">Plural (masculino o femenino)</div>
+            <div class="text-xs text-slate-800"><em>des œufs, des fruits, des légumes</em></div>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4">
+          <h3 class="font-bold text-france-navy text-base mb-2.5">¿Cuándo NO se usa el artículo partitivo?</h3>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-700">
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <strong class="text-slate-900">1. Verbos de gusto general</strong> (<em>aimer, adorer, détester, préférer</em>): se usa el artículo definido (<em>le, la, l', les</em>). Ej.: <em>J'aime <strong>le</strong> chocolat</em>, <em>j'adore <strong>la</strong> boxe</em>.
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <strong class="text-slate-900">2. Negaciones absolutas</strong> (<em>ne... pas, ne... plus, ne... jamais</em>): se transforma en <strong>de / d'</strong>. Ej.: <em>Je ne mange pas <strong>de</strong> viande</em>. <em>Excepción con être</em>: <em>Ce n'est pas <strong>du</strong> vin</em>.
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <strong class="text-slate-900">3. Cantidades o medidas</strong> (<em>beaucoup de, trop de, peu de, un kilo de, une bouteille de</em>): se usa <strong>de / d'</strong>. Ej.: <em>Un kilo <strong>de</strong> pommes</em>, <em>beaucoup <strong>d'</strong>eau</em>.
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <strong class="text-slate-900">4. Preposiciones con de / sans y adjetivos plurales antepuestos</strong>: <em>J'ai besoin <strong>d'</strong>argent</em>, <em>un café <strong>sans</strong> sucre</em>, <em><strong>de</strong> bons fruits</em>.
+            </li>
+          </ul>
+          <p class="text-xs text-slate-600 mt-3">
+            <strong>Vocabulaire sportif clé :</strong> <em>faire de la boxe</em> (boxeo, f.), <em>faire du judo</em> (judo, m.), <em>faire du ski</em> (esquí, m.), <em>faire de la natation</em> (natación, f.).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel de progreso global y de actividad -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Pestañas de las 4 actividades -->
+        <div id="tabs-container" role="tablist" aria-label="Actividades pedagógicas" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <!-- Generado dinámicamente por JS -->
+        </div>
+
+        <!-- Controles y métricas -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+          <div class="text-xs sm:text-sm font-medium text-slate-700">
+            Actividad: <span id="activity-score" class="font-bold text-france-navy">0 / 10</span>
+            <span class="mx-1.5 text-slate-300">|</span>
+            Total: <span id="total-score" class="font-bold text-emerald-700">0 / 40</span>
+          </div>
+
+          <button
+            id="btn-toggle-explanations"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-medium transition cursor-pointer"
+          >
+            Ocultar pistas/explicaciones
+          </button>
+
+          <button
+            id="btn-reset-activity"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            Reiniciar actividad
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de progreso de la actividad activa -->
+      <div class="mt-4">
+        <div class="flex justify-between text-xs text-slate-500 mb-1.5">
+          <span id="progress-label">Progreso de la actividad: 0 de 10 respondidas</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-france-blue rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cabecera descriptiva de la actividad activa -->
+    <section id="activity-header" class="bg-france-sand/60 rounded-2xl border border-amber-200/70 p-4 sm:p-5">
+      <!-- Generado por JS -->
+    </section>
+
+    <!-- Contenedor de los 10 ejercicios de la actividad activa -->
+    <section id="questions-container" class="space-y-4" aria-live="polite">
+      <!-- Generado por JS -->
+    </section>
+
+    <!-- Resumen de resultados al completar los 10 ejercicios de la actividad -->
+    <section id="activity-summary" class="hidden bg-white rounded-2xl border-2 border-france-navy/20 shadow-md p-5 sm:p-6 fade-in">
+      <!-- Generado por JS -->
+    </section>
+
+    <!-- Panel de envío final a Google Drive (formato vertical + calificación sobre 20 pts) -->
+    <section id="drive-submit-section" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-france-navy">Envío a Google Drive</div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+            Registrar respuestas y calificación sumativa (Base 20 pts)
+          </h2>
+          <p id="submission-status-detail" class="text-xs sm:text-sm text-slate-600 mt-1">
+            Respondidas: <strong id="total-answered-count">0</strong> de 40 preguntas • Calificación actual: <strong id="live-grade-20">0.00 / 20</strong>.
+          </p>
+        </div>
+
+        <button
+          id="btn-submit-drive"
+          type="button"
+          class="px-5 py-3 rounded-xl bg-france-navy hover:bg-slate-800 disabled:opacity-60 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
+        >
+          Enviar respuestas a Google Drive
+        </button>
+      </div>
+
+      <!-- Resultado detallado tras enviar -->
+      <div id="submission-result-box" class="hidden mt-4 p-4 rounded-xl border text-sm fade-in"></div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center space-y-3">
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <button
+        id="btn-download-html"
+        type="button"
+        class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-medium transition cursor-pointer"
+      >
+        Descargar index.html
+      </button>
+      <button
+        id="btn-copy-html"
+        type="button"
+        class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-medium transition cursor-pointer"
+      >
+        Copiar código HTML
+      </button>
+    </div>
+    <p class="text-xs text-slate-500">
+      Leçon 11 : L'article partitif • Français Intensif (Niveau A1–A2) • Archivo autosuficiente para GitHub Pages.
+    </p>
+  </footer>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYGQzut_qWUFZ37-OLHBqLRNC_OktKtZXC1ULu6Qs5YZp0PaROiJs1GIC4CJTwK2rG/exec";
+
+    /**
+     * Banco de datos de las 4 actividades pedagógicas (10 preguntas por actividad = 40 preguntas).
+     * Cada pregunta incluye exactamente 3 opciones de respuesta para que el estudiante elija sin escribir.
+     */
+    const ACTIVITIES = [
+      {
+        id: 1,
+        title: "Activité 1 : Discrimination et choix multiple",
+        subtitle: "¿Partitivo o no? Elige entre las 3 opciones según el contexto gramatical.",
+        instruction: "Lee cada oración y selecciona una de las 3 opciones propuestas.",
+        questions: [
+          {
+            id: "a1-q1",
+            prompt: "Au petit-déjeuner, mon père boit toujours _____ café noir sans sucre.",
+            options: ["du", "le", "de"],
+            correctIndex: 0,
+            explanation: "Se usa 'du' (partitivo masculino singular) porque expresa una cantidad indeterminada de café que se bebe."
+          },
+          {
+            id: "a1-q2",
+            prompt: "Mes cousins n'aiment pas _____ viande, ils sont végétariens.",
+            options: ["de la", "la", "de"],
+            correctIndex: 1,
+            explanation: "Con el verbo de gusto general 'aimer' se emplea el artículo definido ('la viande'), incluso en forma negativa."
+          },
+          {
+            id: "a1-q3",
+            prompt: "Pour faire ce gâteau, il faut acheter _____ œufs.",
+            options: ["des", "les", "de"],
+            correctIndex: 0,
+            explanation: "Se usa 'des' (partitivo plural) para una cantidad indeterminada de huevos."
+          },
+          {
+            id: "a1-q4",
+            prompt: "En hiver, nous faisons souvent _____ ski dans les Alpes.",
+            options: ["du", "le", "de"],
+            correctIndex: 0,
+            explanation: "Con 'faire + deporte masculino singular' se utiliza el partitivo 'du' (faire du ski)."
+          },
+          {
+            id: "a1-q5",
+            prompt: "Tu as mis trop _____ sel dans la soupe !",
+            options: ["du", "de", "des"],
+            correctIndex: 1,
+            explanation: "Tras el adverbio de cantidad 'trop de', se emplea 'de' sin artículo partitivo."
+          },
+          {
+            id: "a1-q6",
+            prompt: "Le samedi matin, Léa fait _____ boxe.",
+            options: ["de la", "la", "du"],
+            correctIndex: 0,
+            explanation: "La boxe es femenino singular; con 'faire', se usa el partitivo 'de la' (faire de la boxe)."
+          },
+          {
+            id: "a1-q7",
+            prompt: "Son frère fait _____ judo le mercredi après-midi.",
+            options: ["de la", "du", "de"],
+            correctIndex: 1,
+            explanation: "Le judo es masculino singular; con 'faire', se usa el partitivo 'du' (faire du judo)."
+          },
+          {
+            id: "a1-q8",
+            prompt: "Non merci, je ne veux plus _____ eau, j'ai déjà bu deux verres.",
+            options: ["de l'", "du", "d'"],
+            correctIndex: 2,
+            explanation: "En una negación absoluta ('ne... plus'), el partitivo se reduce a 'd'' delante de vocal ('eau')."
+          },
+          {
+            id: "a1-q9",
+            prompt: "Ce n'est pas _____ thé, c'est une infusion à la menthe.",
+            options: ["du", "de", "le"],
+            correctIndex: 0,
+            explanation: "Excepción con el verbo 'être': en 'Ce n'est pas...', se conserva el artículo partitivo ('du thé')."
+          },
+          {
+            id: "a1-q10",
+            prompt: "Elle a acheté un kilo _____ pommes.",
+            options: ["des", "de", "les"],
+            correctIndex: 1,
+            explanation: "Después de una expresión de medida o cantidad determinada ('un kilo de'), se usa 'de'."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Activité 2 : Transformation et reformulation",
+        subtitle: "Elige la transformación correcta al cambiar el contexto de cada frase.",
+        instruction: "Observa la consigna entre paréntesis y elige la oración transformada correcta entre las 3 opciones.",
+        questions: [
+          {
+            id: "a2-q1",
+            prompt: "Base: « Je mange du fromage tous les matins. » → Forma negativa (ne... pas):",
+            options: [
+              "Je ne mange pas du fromage tous les matins.",
+              "Je ne mange pas de fromage tous les matins.",
+              "Je ne mange pas le fromage tous les matins."
+            ],
+            correctIndex: 1,
+            explanation: "En oraciones negativas con verbos distintos a 'être', 'du' pasa a 'de'."
+          },
+          {
+            id: "a2-q2",
+            prompt: "Base: « Nous achetons de la limonade. » → Cantidad determinada (une bouteille de):",
+            options: [
+              "Nous achetons une bouteille de limonade.",
+              "Nous achetons une bouteille de la limonade.",
+              "Nous achetons une bouteille la limonade."
+            ],
+            correctIndex: 0,
+            explanation: "Tras 'une bouteille de', se utiliza 'de' sin artículo partitivo."
+          },
+          {
+            id: "a2-q3",
+            prompt: "Base: « Tu bois du lait froid. » → Gusto general con el verbo 'aimer':",
+            options: [
+              "Tu aimes du lait froid.",
+              "Tu aimes de lait froid.",
+              "Tu aimes le lait froid."
+            ],
+            correctIndex: 2,
+            explanation: "Con 'aimer' (gusto general) se usa el artículo definido 'le'."
+          },
+          {
+            id: "a2-q4",
+            prompt: "Base: « Il y a des légumes dans le frigo. » → Negación (il n'y a plus):",
+            options: [
+              "Il n'y a plus des légumes dans le frigo.",
+              "Il n'y a plus de légumes dans le frigo.",
+              "Il n'y a plus les légumes dans le frigo."
+            ],
+            correctIndex: 1,
+            explanation: "Con 'il n'y a plus', 'des légumes' se transforma en 'de légumes'."
+          },
+          {
+            id: "a2-q5",
+            prompt: "Base: « Elle prépare des gâteaux. » → Adjetivo plural antepuesto ('délicieux'):",
+            options: [
+              "Elle prépare des délicieux gâteaux.",
+              "Elle prépare de délicieux gâteaux.",
+              "Elle prépare les délicieux gâteaux."
+            ],
+            correctIndex: 1,
+            explanation: "Cuando un adjetivo plural precede al sustantivo, 'des' se reduce a 'de'."
+          },
+          {
+            id: "a2-q6",
+            prompt: "Base: « Vous faites de la natation. » → Preferencia con el verbo 'préférer':",
+            options: [
+              "Vous préférez de la natation.",
+              "Vous préférez la natation.",
+              "Vous préférez de natation."
+            ],
+            correctIndex: 1,
+            explanation: "Con 'préférer' se usa el artículo definido 'la' (la natation)."
+          },
+          {
+            id: "a2-q7",
+            prompt: "Base: « C'est du beurre doux. » → Negación con 'ce n'est pas' (excepción):",
+            options: [
+              "Ce n'est pas du beurre doux.",
+              "Ce n'est pas de beurre doux.",
+              "Ce n'est pas le beurre doux."
+            ],
+            correctIndex: 0,
+            explanation: "Con 'ce n'est pas' (verbo être), el artículo partitivo 'du' se mantiene."
+          },
+          {
+            id: "a2-q8",
+            prompt: "Base: « J'ai besoin d'acheter de l'huile. » → Reformulación directa con 'J'ai besoin...':",
+            options: [
+              "J'ai besoin de l'huile.",
+              "J'ai besoin d'huile.",
+              "J'ai besoin du huile."
+            ],
+            correctIndex: 1,
+            explanation: "'Avoir besoin de' ya contiene 'de', que se elide en 'd'' ante vocal ('huile')."
+          },
+          {
+            id: "a2-q9",
+            prompt: "Base: « Ils prennent du sucre dans le thé. » → Reformulación con 'sans':",
+            options: [
+              "Ils prennent le thé sans du sucre.",
+              "Ils prennent le thé sans sucre.",
+              "Ils prennent le thé sans le sucre."
+            ],
+            correctIndex: 1,
+            explanation: "Después de 'sans' (en sentido general/incontable), no se usa partitivo: 'sans sucre'."
+          },
+          {
+            id: "a2-q10",
+            prompt: "Base: « Marc mange de la salade verte. » → Adverbio de cantidad ('beaucoup'):",
+            options: [
+              "Marc mange beaucoup de la salade verte.",
+              "Marc mange beaucoup de salade verte.",
+              "Marc mange beaucoup la salade verte."
+            ],
+            correctIndex: 1,
+            explanation: "Tras 'beaucoup de', se usa 'de' y se omite el partitivo 'de la'."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Activité 3 : Détection et correction d'erreurs",
+        subtitle: "Cada frase tiene un error con el partitivo. Elige la corrección adecuada.",
+        instruction: "Identifica la versión correcta que repara el error de cada oración.",
+        questions: [
+          {
+            id: "a3-q1",
+            prompt: "Error: « J'adore du chocolat noir, surtout en hiver. »",
+            options: [
+              "J'adore le chocolat noir, surtout en hiver.",
+              "J'adore de chocolat noir, surtout en hiver.",
+              "J'adore un chocolat noir, surtout en hiver."
+            ],
+            correctIndex: 0,
+            explanation: "'Adorer' expresa gusto general y lleva artículo definido ('le chocolat noir'), no 'du'."
+          },
+          {
+            id: "a3-q2",
+            prompt: "Error: « Elle ne mange jamais de la viande rouge. »",
+            options: [
+              "Elle ne mange jamais la viande rouge.",
+              "Elle ne mange jamais de viande rouge.",
+              "Elle ne mange jamais des viande rouge."
+            ],
+            correctIndex: 1,
+            explanation: "En negación ('ne... jamais'), 'de la' se transforma en 'de'."
+          },
+          {
+            id: "a3-q3",
+            prompt: "Error: « Tu as besoin de de l'argent pour le bus ? »",
+            options: [
+              "Tu as besoin du l'argent pour le bus ?",
+              "Tu as besoin d'argent pour le bus ?",
+              "Tu as besoin de l'argent pour le bus ?"
+            ],
+            correctIndex: 1,
+            explanation: "No se duplica 'de': 'avoir besoin de' + 'argent' da 'avoir besoin d'argent'."
+          },
+          {
+            id: "a3-q4",
+            prompt: "Error: « Nous buvons beaucoup du jus d'orange. »",
+            options: [
+              "Nous buvons beaucoup le jus d'orange.",
+              "Nous buvons beaucoup de jus d'orange.",
+              "Nous buvons beaucoup des jus d'orange."
+            ],
+            correctIndex: 1,
+            explanation: "Con 'beaucoup de', se dice 'beaucoup de jus d'orange'."
+          },
+          {
+            id: "a3-q5",
+            prompt: "Error: « Ce n'est pas de vin, c'est du jus de raisin. »",
+            options: [
+              "Ce n'est pas du vin, c'est du jus de raisin.",
+              "Ce n'est pas le vin, c'est du jus de raisin.",
+              "Ce n'est pas un vin, c'est du jus de raisin."
+            ],
+            correctIndex: 0,
+            explanation: "Con 'Ce n'est pas' (verbo être), se conserva el partitivo 'du vin'."
+          },
+          {
+            id: "a3-q6",
+            prompt: "Error: « Mon frère déteste du judo, il préfère la boxe. »",
+            options: [
+              "Mon frère déteste de judo, il préfère la boxe.",
+              "Mon frère déteste le judo, il préfère la boxe.",
+              "Mon frère déteste un judo, il préfère la boxe."
+            ],
+            correctIndex: 1,
+            explanation: "Con 'détester' (gusto general) se usa el artículo definido 'le judo'."
+          },
+          {
+            id: "a3-q7",
+            prompt: "Error: « J'ai préparé des bons légumes grillés. »",
+            options: [
+              "J'ai préparé de bons légumes grillés.",
+              "J'ai préparé les bons légumes grillés.",
+              "J'ai préparé du bons légumes grillés."
+            ],
+            correctIndex: 0,
+            explanation: "Delante del adjetivo plural antepuesto 'bons', 'des' pasa a 'de'."
+          },
+          {
+            id: "a3-q8",
+            prompt: "Error: « Je prends mon café avec sucre et sans du lait. »",
+            options: [
+              "Je prends mon café avec du sucre et sans lait.",
+              "Je prends mon café avec sucre et sans de lait.",
+              "Je prends mon café avec du sucre et sans du lait."
+            ],
+            correctIndex: 0,
+            explanation: "Se dice 'avec du sucre' (partitivo) y 'sans lait' (sin partitivo tras 'sans')."
+          },
+          {
+            id: "a3-q9",
+            prompt: "Error: « Ils n'ont pas des enfants, mais ils ont deux chats. »",
+            options: [
+              "Ils n'ont pas les enfants, mais ils ont deux chats.",
+              "Ils n'ont pas d'enfants, mais ils ont deux chats.",
+              "Ils n'ont pas de enfants, mais ils ont deux chats."
+            ],
+            correctIndex: 1,
+            explanation: "En negación ante vocal ('enfants'), 'des' se transforma en 'd''."
+          },
+          {
+            id: "a3-q10",
+            prompt: "Error: « Aujourd'hui, il y a de soleil et du vent. »",
+            options: [
+              "Aujourd'hui, il y a du soleil et du vent.",
+              "Aujourd'hui, il y a le soleil et du vent.",
+              "Aujourd'hui, il y a de soleil et de vent."
+            ],
+            correctIndex: 0,
+            explanation: "Para el clima con 'il y a', se emplea el artículo partitivo: 'du soleil' y 'du vent'."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Activité 4 : Production en contexte",
+        subtitle: "Diálogos cotidianos: Au marché y Au club de sport (incluye boxe y judo).",
+        instruction: "Completa cada intervención del diálogo eligiendo entre las 3 opciones.",
+        questions: [
+          {
+            id: "a4-q1",
+            prompt: "Au marché — Cliente: « Je voudrais un kilo _____ tomates, s'il vous plaît. »",
+            options: ["des", "de", "les"],
+            correctIndex: 1,
+            explanation: "Tras 'un kilo de', se emplea 'de' sin artículo."
+          },
+          {
+            id: "a4-q2",
+            prompt: "Au marché — Cliente: « Et donnez-moi aussi _____ salade bien fraîche. »",
+            options: ["de la", "la", "de"],
+            correctIndex: 0,
+            explanation: "'Salade' es femenino singular y se pide una cantidad indeterminada: 'de la salade'."
+          },
+          {
+            id: "a4-q3",
+            prompt: "Au marché — Vendeur: « Vous voulez aussi _____ pommes de terre ? »",
+            options: ["de", "des", "les"],
+            correctIndex: 1,
+            explanation: "En pregunta afirmativa con plural indeterminado, se usa 'des pommes de terre'."
+          },
+          {
+            id: "a4-q4",
+            prompt: "Au marché — Cliente: « Non merci, je n'achète pas _____ pommes de terre aujourd'hui. »",
+            options: ["des", "de", "les"],
+            correctIndex: 1,
+            explanation: "En negación ('ne... pas'), 'des' pasa a 'de'."
+          },
+          {
+            id: "a4-q5",
+            prompt: "Au marché — Cliente: « Donnez-moi _____ beaux abricots et un pot de confiture. »",
+            options: ["des", "de", "d'"],
+            correctIndex: 1,
+            explanation: "El adjetivo plural 'beaux' precede a 'abricots', por lo que se usa 'de beaux abricots'."
+          },
+          {
+            id: "a4-q6",
+            prompt: "Au marché — Cliente: « Je prends aussi un pot _____ confiture de fraises. »",
+            options: ["de la", "de", "des"],
+            correctIndex: 1,
+            explanation: "Tras un recipiente o medida ('un pot de'), se utiliza 'de'."
+          },
+          {
+            id: "a4-q7",
+            prompt: "Au club de sport — Ami: « Salut Paul ! Tu fais _____ sport cette année ? »",
+            options: ["du", "le", "de"],
+            correctIndex: 0,
+            explanation: "Con 'faire + sport' masculino singular, se usa 'du' (faire du sport)."
+          },
+          {
+            id: "a4-q8",
+            prompt: "Au club de sport — Paul: « Oui, le lundi je fais _____ boxe. »",
+            options: ["la", "de la", "du"],
+            correctIndex: 1,
+            explanation: "Practicar boxeo con 'faire' se dice 'faire de la boxe' (partitivo femenino)."
+          },
+          {
+            id: "a4-q9",
+            prompt: "Au club de sport — Paul: « Et le jeudi je fais _____ judo. »",
+            options: ["du", "le", "de la"],
+            correctIndex: 0,
+            explanation: "Practicar judo con 'faire' se dice 'faire du judo' (partitivo masculino)."
+          },
+          {
+            id: "a4-q10",
+            prompt: "Au club de sport — Ami: « Moi, je déteste _____ sports de combat ! »",
+            options: ["des", "les", "de"],
+            correctIndex: 1,
+            explanation: "Con el verbo de gusto general 'détester' en plural, se usa el artículo definido 'les'."
+          }
+        ]
+      }
+    ];
+
+    // Estado de la aplicación
+    const state = {
+      activeActivityId: 1,
+      answers: {}, // { [questionId]: chosenOptionIndex }
+      showExplanations: true,
+      recapOpen: true
+    };
+
+    // Referencias DOM
+    const tabsContainer = document.getElementById("tabs-container");
+    const questionsContainer = document.getElementById("questions-container");
+    const activityHeader = document.getElementById("activity-header");
+    const activitySummary = document.getElementById("activity-summary");
+    const activityScoreEl = document.getElementById("activity-score");
+    const totalScoreEl = document.getElementById("total-score");
+    const headerGrade20El = document.getElementById("header-grade-20");
+    const headerScore40El = document.getElementById("header-score-40");
+    const totalAnsweredCountEl = document.getElementById("total-answered-count");
+    const liveGrade20El = document.getElementById("live-grade-20");
+    const progressLabel = document.getElementById("progress-label");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressBar = document.getElementById("progress-bar");
+    const btnToggleExplanations = document.getElementById("btn-toggle-explanations");
+    const btnResetActivity = document.getElementById("btn-reset-activity");
+    const btnToggleRecap = document.getElementById("btn-toggle-recap");
+    const recapContent = document.getElementById("recap-content");
+    const toastBanner = document.getElementById("toast-banner");
+    const studentNameInput = document.getElementById("student-name-input");
+    const studentNameError = document.getElementById("student-name-error");
+    const btnSubmitDrive = document.getElementById("btn-submit-drive");
+    const submissionResultBox = document.getElementById("submission-result-box");
+    const btnDownloadHtml = document.getElementById("btn-download-html");
+    const btnCopyHtml = document.getElementById("btn-copy-html");
+
+    function showToast(message) {
+      toastBanner.textContent = message;
+      toastBanner.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastBanner.classList.add("hidden");
+      }, 3400);
+    }
+
+    function getActiveActivity() {
+      return ACTIVITIES.find(act => act.id === state.activeActivityId) || ACTIVITIES[0];
+    }
+
+    function computeActivityStats(activity) {
+      let answeredCount = 0;
+      let correctCount = 0;
+      for (const q of activity.questions) {
+        if (Object.prototype.hasOwnProperty.call(state.answers, q.id)) {
+          answeredCount++;
+          if (state.answers[q.id] === q.correctIndex) {
+            correctCount++;
+          }
+        }
+      }
+      return { answeredCount, correctCount, total: activity.questions.length };
+    }
+
+    function computeTotalStats() {
+      let totalCorrect = 0;
+      let totalAnswered = 0;
+      let totalQuestions = 0;
+      const activityScores = {};
+
+      for (const act of ACTIVITIES) {
+        const stats = computeActivityStats(act);
+        activityScores[act.id] = stats.correctCount;
+        totalCorrect += stats.correctCount;
+        totalAnswered += stats.answeredCount;
+        totalQuestions += stats.total;
+      }
+
+      const grade20 = totalQuestions > 0 ? ((totalCorrect / totalQuestions) * 20) : 0;
+      return {
+        totalCorrect,
+        totalAnswered,
+        totalQuestions,
+        grade20,
+        grade20Formatted: grade20.toFixed(2),
+        activityScores
+      };
+    }
+
+    function buildVerticalPayload(studentName) {
+      const totalStats = computeTotalStats();
+      const respuestas = [];
+
+      ACTIVITIES.forEach((act, actIdx) => {
+        act.questions.forEach((q, qIdx) => {
+          const hasAnswered = Object.prototype.hasOwnProperty.call(state.answers, q.id);
+          const chosenIdx = hasAnswered ? state.answers[q.id] : null;
+          const elegida = hasAnswered ? q.options[chosenIdx] : "Sin responder";
+          const correcta = q.options[q.correctIndex];
+          const puntaje = hasAnswered && chosenIdx === q.correctIndex ? 1 : 0;
+
+          respuestas.push({
+            actividad: `Actividad ${actIdx + 1}`,
+            pregunta: `P${qIdx + 1}`,
+            elegida,
+            correcta,
+            puntaje
+          });
+        });
+      });
+
+      return {
+        nombre: studentName,
+        scoreAct1: totalStats.activityScores[1] || 0,
+        scoreAct2: totalStats.activityScores[2] || 0,
+        scoreAct3: totalStats.activityScores[3] || 0,
+        scoreAct4: totalStats.activityScores[4] || 0,
+        respuestas
+      };
+    }
+
+    async function handleSubmitToDrive() {
+      const studentName = (studentNameInput.value || "").trim();
+      if (!studentName) {
+        studentNameError.classList.remove("hidden");
+        studentNameInput.focus();
+        studentNameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("Escribe tu nombre antes de enviar las respuestas.");
+        return;
+      }
+
+      studentNameError.classList.add("hidden");
+      const totalStats = computeTotalStats();
+      const payload = buildVerticalPayload(studentName);
+
+      btnSubmitDrive.disabled = true;
+      const originalText = btnSubmitDrive.textContent;
+      btnSubmitDrive.textContent = "Enviando a Google Drive...";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        submissionResultBox.className = "mt-4 p-4 rounded-xl border border-emerald-200 bg-emerald-50/90 text-emerald-950 text-sm fade-in";
+        submissionResultBox.innerHTML = `
+          <div class="font-bold text-emerald-900">Respuestas enviadas a Google Drive</div>
+          <p class="mt-1 text-xs sm:text-sm">
+            Estudiante: <strong>${studentName}</strong> • Respondidas: <strong>${totalStats.totalAnswered}/40</strong> •
+            Aciertos: <strong>${totalStats.totalCorrect}/40</strong> •
+            Calificación sumativa: <strong class="text-base">${totalStats.grade20Formatted} / 20 pts</strong>
+          </p>
+          <p class="mt-1.5 text-xs text-emerald-800">
+            Desglose por actividad (sobre 10): Act. 1 = ${payload.scoreAct1}/10, Act. 2 = ${payload.scoreAct2}/10, Act. 3 = ${payload.scoreAct3}/10, Act. 4 = ${payload.scoreAct4}/10.
+          </p>
+        `;
+        submissionResultBox.classList.remove("hidden");
+        showToast(`Envío completado para ${studentName}: ${totalStats.grade20Formatted} / 20 pts.`);
+      } catch (err) {
+        submissionResultBox.className = "mt-4 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-sm fade-in";
+        submissionResultBox.innerHTML = `
+          <div class="font-bold text-rose-900">No se pudo completar el envío</div>
+          <p class="mt-1 text-xs sm:text-sm">Revisa tu conexión a internet e inténtalo de nuevo.</p>
+        `;
+        submissionResultBox.classList.remove("hidden");
+        showToast("Ocurrió un error al intentar enviar a Google Drive.");
+      } finally {
+        btnSubmitDrive.disabled = false;
+        btnSubmitDrive.textContent = originalText;
+      }
+    }
+
+    function renderTabs() {
+      tabsContainer.innerHTML = "";
+      for (const act of ACTIVITIES) {
+        const stats = computeActivityStats(act);
+        const isActive = act.id === state.activeActivityId;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.role = "tab";
+        btn.setAttribute("aria-selected", String(isActive));
+        btn.className = isActive
+          ? "px-3 py-2.5 rounded-xl bg-france-navy text-white text-left shadow-sm transition cursor-pointer"
+          : "px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-left transition cursor-pointer";
+
+        btn.innerHTML = `
+          <div class="text-xs font-bold truncate">Activité ${act.id}</div>
+          <div class="text-[11px] ${isActive ? "text-amber-300" : "text-slate-500"} mt-0.5">
+            ${stats.answeredCount}/10 resp. • ${stats.correctCount} ac.
+          </div>
+        `;
+
+        btn.addEventListener("click", () => {
+          state.activeActivityId = act.id;
+          renderAll();
+          activityHeader.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+        tabsContainer.appendChild(btn);
+      }
+    }
+
+    function renderProgressAndScores() {
+      const act = getActiveActivity();
+      const stats = computeActivityStats(act);
+      const totalStats = computeTotalStats();
+      const pct = Math.round((stats.answeredCount / stats.total) * 100);
+
+      activityScoreEl.textContent = `${stats.correctCount} / ${stats.total}`;
+      totalScoreEl.textContent = `${totalStats.totalCorrect} / ${totalStats.totalQuestions}`;
+      headerGrade20El.textContent = totalStats.grade20Formatted;
+      headerScore40El.textContent = `${totalStats.totalCorrect} / ${totalStats.totalQuestions} aciertos`;
+      totalAnsweredCountEl.textContent = String(totalStats.totalAnswered);
+      liveGrade20El.textContent = `${totalStats.grade20Formatted} / 20`;
+      progressLabel.textContent = `Progreso de ${act.title.split(":")[0]}: ${stats.answeredCount} de ${stats.total} respondidas`;
+      progressPercent.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function renderActivityHeader() {
+      const act = getActiveActivity();
+      activityHeader.innerHTML = `
+        <h2 class="text-xl font-bold text-france-navy">${act.title}</h2>
+        <p class="text-sm text-slate-700 font-medium mt-0.5">${act.subtitle}</p>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1.5">${act.instruction}</p>
+      `;
+    }
+
+    function renderQuestions() {
+      const act = getActiveActivity();
+      questionsContainer.innerHTML = "";
+
+      act.questions.forEach((q, index) => {
+        const hasAnswered = Object.prototype.hasOwnProperty.call(state.answers, q.id);
+        const chosenIdx = hasAnswered ? state.answers[q.id] : null;
+        const isCorrect = hasAnswered && chosenIdx === q.correctIndex;
+
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 fade-in";
+
+        let statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Sin responder</span>`;
+        if (hasAnswered) {
+          statusBadge = isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Correcto</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">A revisar</span>`;
+        }
+
+        const optionsHtml = q.options.map((optText, optIdx) => {
+          const letter = ["A", "B", "C"][optIdx];
+          let btnClasses = "bg-slate-50 hover:bg-blue-50/70 border-slate-200 text-slate-800";
+          let badgeClasses = "bg-white border-slate-300 text-slate-700";
+
+          if (hasAnswered) {
+            if (optIdx === q.correctIndex) {
+              btnClasses = "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
+              badgeClasses = "bg-emerald-600 border-emerald-600 text-white";
+            } else if (optIdx === chosenIdx && optIdx !== q.correctIndex) {
+              btnClasses = "bg-rose-50 border-rose-400 text-rose-950";
+              badgeClasses = "bg-rose-600 border-rose-600 text-white";
+            } else {
+              btnClasses = "bg-slate-50/70 border-slate-200/70 text-slate-400";
+              badgeClasses = "bg-slate-100 border-slate-200 text-slate-400";
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              data-qid="${q.id}"
+              data-opt="${optIdx}"
+              class="option-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl border text-left text-sm cursor-pointer ${btnClasses}"
+            >
+              <span class="w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 ${badgeClasses}">
+                ${letter}
+              </span>
+              <span class="flex-1">${optText}</span>
+            </button>
+          `;
+        }).join("");
+
+        let feedbackHtml = "";
+        if (hasAnswered && state.showExplanations) {
+          const fbColor = isCorrect
+            ? "bg-emerald-50/80 border-emerald-200 text-emerald-900"
+            : "bg-amber-50/90 border-amber-200 text-amber-950";
+          feedbackHtml = `
+            <div class="mt-3.5 p-3 rounded-xl border text-xs sm:text-sm ${fbColor} fade-in">
+              <strong>${isCorrect ? "¡Muy bien!" : `Respuesta correcta: ${q.options[q.correctIndex]}.`}</strong>
+              <span class="ml-1">${q.explanation}</span>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="flex items-baseline gap-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-france-navy text-white text-xs font-bold shrink-0">
+                ${index + 1}
+              </span>
+              <h3 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
+                ${q.prompt}
+              </h3>
+            </div>
+            <div class="shrink-0">${statusBadge}</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            ${optionsHtml}
+          </div>
+
+          ${feedbackHtml}
+        `;
+
+        questionsContainer.appendChild(card);
+      });
+
+      // Asignar eventos de clic a cada opción de 3 alternativas
+      questionsContainer.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qId = btn.getAttribute("data-qid");
+          const optIdx = Number(btn.getAttribute("data-opt"));
+          state.answers[qId] = optIdx;
+          renderAll();
+        });
+      });
+    }
+
+    function renderActivitySummary() {
+      const act = getActiveActivity();
+      const stats = computeActivityStats(act);
+
+      if (stats.answeredCount < stats.total) {
+        activitySummary.classList.add("hidden");
+        activitySummary.innerHTML = "";
+        return;
+      }
+
+      let message = "Buen intento. Repasa el resumen gramatical para consolidar las reglas.";
+      if (stats.correctCount === 10) {
+        message = "¡Excelente! Dominas el uso y las excepciones del artículo partitivo en esta actividad.";
+      } else if (stats.correctCount >= 7) {
+        message = "¡Muy buen trabajo! Tienes una base sólida en esta actividad.";
+      }
+
+      const nextAct = ACTIVITIES.find(a => a.id === act.id + 1);
+      const nextBtnHtml = nextAct
+        ? `<button id="btn-next-activity" type="button" class="px-4 py-2 rounded-xl bg-france-navy hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer">Ir a Activité ${nextAct.id} →</button>`
+        : `<button id="btn-back-first" type="button" class="px-4 py-2 rounded-xl bg-france-navy hover:bg-slate-800 text-white text-sm font-semibold transition cursor-pointer">Volver a Activité 1</button>`;
+
+      activitySummary.classList.remove("hidden");
+      activitySummary.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-france-blue">Actividad completada</div>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">
+              Resultado: ${stats.correctCount} de ${stats.total} respuestas correctas (${Math.round((stats.correctCount / stats.total) * 100)}%)
+            </h3>
+            <p class="text-sm text-slate-600 mt-1">${message}</p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            ${nextBtnHtml}
+          </div>
+        </div>
+      `;
+
+      const btnNext = document.getElementById("btn-next-activity");
+      if (btnNext) {
+        btnNext.addEventListener("click", () => {
+          state.activeActivityId = nextAct.id;
+          renderAll();
+          activityHeader.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      }
+
+      const btnFirst = document.getElementById("btn-back-first");
+      if (btnFirst) {
+        btnFirst.addEventListener("click", () => {
+          state.activeActivityId = 1;
+          renderAll();
+          activityHeader.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      }
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderProgressAndScores();
+      renderActivityHeader();
+      renderQuestions();
+      renderActivitySummary();
+    }
+
+    // Eventos de controles generales
+    studentNameInput.addEventListener("input", () => {
+      if (studentNameInput.value.trim().length > 0) {
+        studentNameError.classList.add("hidden");
+      }
+    });
+
+    btnSubmitDrive.addEventListener("click", handleSubmitToDrive);
+
+    btnToggleExplanations.addEventListener("click", () => {
+      state.showExplanations = !state.showExplanations;
+      btnToggleExplanations.textContent = state.showExplanations
+        ? "Ocultar pistas/explicaciones"
+        : "Mostrar pistas/explicaciones";
+      renderQuestions();
+    });
+
+    btnResetActivity.addEventListener("click", () => {
+      const act = getActiveActivity();
+      for (const q of act.questions) {
+        delete state.answers[q.id];
+      }
+      renderAll();
+      showToast(`Se reiniciaron las respuestas de ${act.title.split(":")[0]}.`);
+    });
+
+    btnToggleRecap.addEventListener("click", () => {
+      state.recapOpen = !state.recapOpen;
+      recapContent.classList.toggle("hidden", !state.recapOpen);
+      btnToggleRecap.setAttribute("aria-expanded", String(state.recapOpen));
+      btnToggleRecap.textContent = state.recapOpen ? "Ocultar resumen" : "Mostrar resumen";
+    });
+
+    // Descargar archivo index.html directamente para subir a GitHub
+    btnDownloadHtml.addEventListener("click", () => {
+      try {
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "index.html";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast("Archivo index.html descargado. Ya puedes subirlo a tu repositorio de GitHub.");
+      } catch (err) {
+        showToast("No se pudo descargar automáticamente. Usa 'Copiar código' para guardar index.html.");
+      }
+    });
+
+    // Copiar código HTML al portapapeles
+    btnCopyHtml.addEventListener("click", () => {
+      try {
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const textarea = document.createElement("textarea");
+        textarea.value = htmlContent;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "absolute";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+        showToast("Código HTML copiado al portapapeles.");
+      } catch (err) {
+        showToast("No se pudo copiar el código desde este navegador.");
+      }
+    });
+
+    // Inicialización al cargar la página
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
